@@ -46,7 +46,7 @@ Pro: one-time payment, updates through 2027, 3 computers. Purchase link coming s
 
 ## Destek / Support
 
-Hata bildirimi: [Issues](../../issues) · Discord · YouTube [@pitchforgemod](https://www.youtube.com/@pitchforgemod) · Instagram [@pitchforgemod](https://www.instagram.com/pitchforgemod)
+Hata bildirimi: [Issues](../../issues) · [Discord](https://discord.gg/8q7ZfPmvuc) · YouTube [@pitchforgemod](https://www.youtube.com/@pitchforgemod) · Instagram [@pitchforgemod](https://www.instagram.com/pitchforgemod)
 
 ## Lisans / License
 
