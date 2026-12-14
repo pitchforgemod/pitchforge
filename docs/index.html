@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PitchForge</title>
+<meta name="claude:search" content="Website for PitchForge, an unofficial fan-made career save editor for the football management game World League Football. Visitors read the feature list, compare the free and Pro editions, download the free version and find the Discord, YouTube and Instagram links. Dark night-stadium look with a green accent, in Turkish with an English switch.">
+<meta name="description" content="PitchForge: World League Football için hayran yapımı kariyer editörü. Ücretsiz indir, Pro ile her şeyi düzenle.">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#12181d;--bg2:#0b1014;--card:#1a232a;--line:#26323b;--ink:#eef2f7;--mute:#a9b6c2;--acc:#00e676;--acc2:#7cf5b4;--grass:#0f3b26}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--acc2)}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(40px,6vw,64px)}
+h2{font-size:clamp(32px,4vw,46px)}
+h3{font-size:24px}
+p{margin:0 0 1em;max-width:68ch}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:rgba(18,24,29,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+nav .brand{display:flex;align-items:center;gap:10px;font:700 24px "Barlow Condensed",sans-serif;color:var(--ink);text-decoration:none;margin-inline-end:auto}
+nav .brand img{width:34px;height:34px}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{color:var(--mute);text-decoration:none;font-weight:500}
+nav .links a:hover{color:var(--ink)}
+@media(max-width:720px){nav .links{display:none}}
+button,.btn{font:600 16px Inter,sans-serif;min-height:44px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.main{background:var(--acc);color:#06210f;border-color:var(--acc)}
+.btn.main:hover{background:#3dff99}
+.btn:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.btn[aria-disabled=true]{opacity:.6;cursor:default}
+#lang{min-height:40px;padding:6px 12px}
+.hero{background:radial-gradient(120% 90% at 70% 0%,#1d3b2c 0%,var(--bg) 60%);padding-top:clamp(28px,4vw,56px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lead{font-size:19px;color:#d6dee6}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0 12px}
+.small{font-size:14px;color:var(--mute)}
+.stage{position:relative}
+.stage svg{display:block;width:100%;height:auto}
+.mock{position:absolute;left:12%;right:4%;bottom:6%;background:rgba(18,24,29,.94);border:1px solid #2f3d47;border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.55);font-size:13px;overflow:hidden}
+.mock .bar{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);color:var(--mute)}
+.mock .bar i{width:10px;height:10px;border-radius:50%;background:#33424d;display:inline-block}
+.mock .bar b{color:var(--ink);margin-inline-start:6px}
+.mock .row{display:grid;grid-template-columns:minmax(0,1.6fr) 60px 60px 74px;gap:8px;padding:7px 12px;border-bottom:1px solid #1f2a31;align-items:center}
+.mock .row.h{color:var(--mute);font-size:12px}
+.mock .row span:not(:first-child){text-align:end;font-variant-numeric:tabular-nums}
+.mock .up{color:var(--acc)}
+.mock .budget{display:flex;justify-content:space-between;padding:10px 12px;background:#14261d}
+.mock .budget b{color:var(--acc);font-size:16px}
+@media(max-width:480px){.mock{left:4%;right:2%}.mock .row{grid-template-columns:minmax(0,1.4fr) 44px 44px 60px}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;counter-reset:s;margin-top:20px}
+@media(max-width:800px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.steps div::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--acc);color:#06210f;font:700 22px "Barlow Condensed",sans-serif;margin-bottom:12px}
+.steps p{margin:0;color:#d6dee6}
+.alt{background:var(--bg2)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:22px}
+.feat div{border-top:3px solid var(--line);padding-top:14px}
+.feat div.pro{border-top-color:var(--acc)}
+.feat h3{font-size:22px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.feat p{color:#cfd8e1;margin:0}
+.tag{font:600 12px Inter,sans-serif;padding:2px 8px;border-radius:99px;background:var(--acc);color:#06210f}
+.tag.free{background:#2c3a44;color:var(--ink)}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:24px;align-items:stretch}
+@media(max-width:760px){.plans{grid-template-columns:minmax(0,1fr)}}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column}
+.plan.pro{border-color:var(--acc);background:linear-gradient(180deg,#173225,var(--card) 55%)}
+.plan .price{font:700 52px/1 "Barlow Condensed",sans-serif;margin:6px 0 4px}
+.plan ul{padding-inline-start:20px;margin:14px 0 22px;flex:1}
+.plan li{margin:5px 0}
+.ppp{color:var(--acc2);margin-top:6px}
+.plan li.no{color:var(--mute);list-style:"– "}
+.faq details{border-bottom:1px solid var(--line);padding:14px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:18px;min-height:32px}
+.faq details p{margin:10px 0 0;color:#cfd8e1}
+.social{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+footer{background:var(--bg2);border-top:1px solid var(--line)}
+footer p{color:var(--mute);font-size:14px;max-width:none}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img src="assets/logo.svg" alt="">PitchForge</a>
+  <div class="links">
+    <a href="#nasil" data-k="navHow">Nasıl çalışır</a>
+    <a href="#ozellikler" data-k="navFeat">Özellikler</a>
+    <a href="#fiyat" data-k="navPrice">Ücretsiz ve Pro</a>
+    <a href="#sss" data-k="navFaq">SSS</a>
+  </div>
+  <button id="lang" type="button" aria-label="Language">EN</button>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1 data-k="h1">Kariyerin, kuralların.</h1>
+    <p class="lead" data-k="lead">PitchForge, World League Football için hayran yapımı bir kariyer editörü. Kulüp bütçesinden oyuncu özelliklerine, puan durumundan maç sonucuna kadar kariyerini istediğin gibi düzenle.</p>
+    <div class="cta">
+      <a class="btn main" id="dl" href="#" data-k="dl">Ücretsiz indir</a>
+      <a class="btn" href="#fiyat" data-k="seePro">Pro'yu gör</a>
+    </div>
+    <p class="small" data-k="req">Windows 10/11 · World League Football (Steam) gerekir · Resmi değildir</p>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <svg viewBox="0 0 640 420">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1318"/><stop offset="1" stop-color="#173527"/></linearGradient>
+        <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c6b3f"/><stop offset="1" stop-color="#0e4127"/></linearGradient>
+        <radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4fff8" stop-opacity=".9"/><stop offset="1" stop-color="#f4fff8" stop-opacity="0"/></radialGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#sky)"/>
+      <path d="M0 175 Q320 120 640 175 L640 250 L0 250Z" fill="#1b252c"/>
+      <path d="M0 190 Q320 140 640 190 L640 250 L0 250Z" fill="#232f37"/>
+      <g fill="#2e3c46">
+        <rect x="70" y="60" width="6" height="140"/><rect x="560" y="60" width="6" height="140"/>
+      </g>
+      <g fill="#dff7ea"><rect x="50" y="48" width="46" height="16" rx="3"/><rect x="540" y="48" width="46" height="16" rx="3"/></g>
+      <circle cx="73" cy="56" r="70" fill="url(#glow)" opacity=".5"/>
+      <circle cx="563" cy="56" r="70" fill="url(#glow)" opacity=".5"/>
+      <path d="M0 240 Q320 205 640 240 L640 420 L0 420Z" fill="url(#grass)"/>
+      <g fill="#1a6239" opacity=".7">
+        <path d="M60 420 L150 232 L210 228 L140 420Z"/><path d="M280 420 L300 224 L360 223 L420 420Z"/><path d="M560 420 L460 226 L520 229 L640 400Z"/>
+      </g>
+      <g fill="none" stroke="#d8f5e5" stroke-opacity=".7" stroke-width="2.5">
+        <path d="M40 410 L120 236 Q320 210 520 236 L600 410"/>
+        <path d="M320 222 L320 420"/>
+        <ellipse cx="320" cy="300" rx="70" ry="26"/>
+      </g>
+      <ellipse cx="248" cy="355" rx="14" ry="4" fill="#082a18" opacity=".6"/>
+      <circle cx="250" cy="344" r="10" fill="#f6f8fa"/>
+      <path d="M250 336 l5 3.5 -2 6 h-6 l-2 -6z" fill="#12181d"/>
+    </svg>
+    <div class="mock">
+      <div class="bar"><i></i><i></i><i></i><b data-k="mockT">Kadro · Örnek veri</b></div>
+      <div class="row h"><span data-k="mockP">Oyuncu</span><span data-k="mockA">Yaş</span><span data-k="mockR">Puan</span><span data-k="mockV">Değer</span></div>
+      <div class="row"><span>K. Aydın</span><span>21</span><span class="up">84 ▲</span><span>€18M</span></div>
+      <div class="row"><span>M. Ortega</span><span>27</span><span>79</span><span>€9.5M</span></div>
+      <div class="row"><span>J. Lindqvist</span><span>19</span><span class="up">76 ▲</span><span>€6.2M</span></div>
+      <div class="budget"><span data-k="mockB">Transfer bütçesi</span><b>€120.000.000</b></div>
+    </div>
+  </div>
+</div></header>
+
+<section class="band" id="nasil"><div class="wrap">
+  <h2 data-k="howT">Üç adımda düzenle</h2>
+  <div class="steps">
+    <div><h3 data-k="s1t">Kariyerini aç</h3><p data-k="s1">PitchForge oyundaki kariyerini alır ya da oyunun "Dosyaya yedekle" ile kaydettiği .wlf dosyasını açar.</p></div>
+    <div><h3 data-k="s2t">İstediğini değiştir</h3><p data-k="s2">Oyuncuları ara, filtrele, bütçeyi ayarla. Pro ile oyuncu özellikleri, sözleşmeler, maçlar ve ligler de senin.</p></div>
+    <div><h3 data-k="s3t">Oyuna geri gönder</h3><p data-k="s3">Değişiklikler oyuna uygulanır. Her uygulamadan önce otomatik yedek alınır, geri alabilirsin.</p></div>
+  </div>
+</div></section>
+
+<section class="band alt" id="ozellikler"><div class="wrap">
+  <h2 data-k="featT">Neleri düzenleyebilirsin</h2>
+  <div class="feat" id="featList"></div>
+</div></section>
+
+<section class="band" id="fiyat"><div class="wrap">
+  <h2 data-k="priceT">Ücretsiz başla, Pro ile her şeyi aç</h2>
+  <p data-k="priceL">Aynı program; Pro lisans anahtarını girince tüm araçlar açılır.</p>
+  <div class="plans">
+    <div class="plan">
+      <h3 data-k="freeN">Ücretsiz</h3>
+      <div class="price">0 $</div>
+      <ul id="freeList"></ul>
+      <a class="btn" id="dl2" href="#" data-k="dl">Ücretsiz indir</a>
+    </div>
+    <div class="plan pro">
+      <h3>Pro</h3>
+      <div class="price" id="price">6,99 $</div>
+      <p class="small" data-k="proNote">Tek seferlik ödeme · 2027 boyunca tüm güncellemeler · 3 bilgisayar</p>
+      <p class="small ppp" data-k="ppp">Türkiye, Brezilya ve daha birçok ülkede ödeme sayfasında otomatik bölgesel indirim uygulanır (en fazla %60).</p>
+      <ul id="proList"></ul>
+      <a class="btn main" id="buy" href="#" data-k="buy">Pro'yu al</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="sss"><div class="wrap faq">
+  <h2 data-k="faqT">Sık sorulanlar</h2>
+  <div id="faqList"></div>
+</div></section>
+
+<section class="band" id="topluluk"><div class="wrap">
+  <h2 data-k="comT">Toplulukta buluşalım</h2>
+  <p data-k="comL">Yeni sürümler, rehberler ve destek için takip et. Hata bulursan Discord'da yaz.</p>
+  <div class="social">
+    <a class="btn" id="discord" href="#">Discord</a>
+    <a class="btn" href="https://www.youtube.com/@pitchforgemod" rel="noopener">YouTube</a>
+    <a class="btn" href="https://www.instagram.com/pitchforgemod" rel="noopener">Instagram</a>
+    <a class="btn" id="gh" href="#">GitHub</a>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <p data-k="disc">PitchForge resmi olmayan, hayran yapımı bir araçtır. ALP Interactive veya Atero Games ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. World League Football, sahiplerinin ticari markasıdır. PitchForge oyun kodu veya oyun dosyası içermez.</p>
+  <p data-k="disc2">Kullanmadan önce kayıtlarını yedekle. Program olduğu gibi, garantisiz sunulur.</p>
+  <p>© 2026 PitchForge</p>
+</div></footer>
+
+<script>
+{
+// Bağlantılar: hesaplar açılınca burayı doldur. Boş olan düğme "Yakında" gösterir.
+const LINKS = {
+  download: '',   // ör. https://github.com/pitchforgemod/pitchforge/releases/latest
+  buy: '',        // ör. https://pitchforge.gumroad.com/l/pro
+  discord: '',    // ör. https://discord.gg/xxxx
+  github: 'https://github.com/pitchforgemod/pitchforge'
+};
+const PRICE = '6,99 $';
+
+const T = {
+ tr:{navHow:'Nasıl çalışır',navFeat:'Özellikler',navPrice:'Ücretsiz ve Pro',navFaq:'SSS',h1:'Kariyerin, kuralların.',
+  lead:'PitchForge, World League Football için hayran yapımı bir kariyer editörü. Kulüp bütçesinden oyuncu özelliklerine, puan durumundan maç sonucuna kadar kariyerini istediğin gibi düzenle.',
+  dl:'Ücretsiz indir',seePro:"Pro'yu gör",req:'Windows 10/11 · World League Football (Steam) gerekir · Resmi değildir',
+  mockT:'Kadro · Örnek veri',mockP:'Oyuncu',mockA:'Yaş',mockR:'Puan',mockV:'Değer',mockB:'Transfer bütçesi',
+  howT:'Üç adımda düzenle',s1t:'Kariyerini aç',s1:'PitchForge oyundaki kariyerini alır ya da oyunun "Dosyaya yedekle" ile kaydettiği .wlf dosyasını açar.',
+  s2t:'İstediğini değiştir',s2:'Oyuncuları ara, filtrele, bütçeyi ayarla. Pro ile oyuncu özellikleri, sözleşmeler, maçlar ve ligler de senin.',
+  s3t:'Oyuna geri gönder',s3:'Değişiklikler oyuna uygulanır. Her uygulamadan önce otomatik yedek alınır, geri alabilirsin.',
+  featT:'Neleri düzenleyebilirsin',priceT:"Ücretsiz başla, Pro ile her şeyi aç",priceL:'Aynı program; Pro lisans anahtarını girince tüm araçlar açılır.',
+  freeN:'Ücretsiz',proNote:'Tek seferlik ödeme · 2027 boyunca tüm güncellemeler · 3 bilgisayar',buy:"Pro'yu al",soon:'Yakında',ppp:"Türkiye, Brezilya ve daha birçok ülkede ödeme sayfasında otomatik bölgesel indirim uygulanır (en fazla %60).",
+  faqT:'Sık sorulanlar',comT:'Toplulukta buluşalım',comL:"Yeni sürümler, rehberler ve destek için takip et. Hata bulursan Discord'da yaz.",
+  disc:'PitchForge resmi olmayan, hayran yapımı bir araçtır. ALP Interactive veya Atero Games ile bağlantılı değildir ve onlar tarafından onaylanmamıştır. World League Football, sahiplerinin ticari markasıdır. PitchForge oyun kodu veya oyun dosyası içermez.',
+  disc2:'Kullanmadan önce kayıtlarını yedekle. Program olduğu gibi, garantisiz sunulur.'},
+ en:{navHow:'How it works',navFeat:'Features',navPrice:'Free and Pro',navFaq:'FAQ',h1:'Your career, your rules.',
+  lead:'PitchForge is a fan-made career editor for World League Football. From club budgets to player attributes, league tables to match results, shape your career the way you want.',
+  dl:'Download free',seePro:'See Pro',req:'Windows 10/11 · Requires World League Football (Steam) · Unofficial',
+  mockT:'Squad · Sample data',mockP:'Player',mockA:'Age',mockR:'Rating',mockV:'Value',mockB:'Transfer budget',
+  howT:'Edit in three steps',s1t:'Open your career',s1:'PitchForge picks up your in-game career, or opens the .wlf file the game writes with "Backup to file".',
+  s2t:'Change what you want',s2:'Search and filter players, set your budget. With Pro, attributes, contracts, matches and leagues are yours too.',
+  s3t:'Send it back to the game',s3:'Your changes go back into the game. A backup is taken before every apply, so you can always undo.',
+  featT:'What you can edit',priceT:'Start free, unlock everything with Pro',priceL:'One program; enter a Pro licence key and every tool unlocks.',
+  freeN:'Free',proNote:'One-time payment · all updates through 2027 · 3 computers',buy:'Get Pro',soon:'Coming soon',ppp:'Automatic regional pricing at checkout in Turkey, Brazil and many other countries (up to 60% off).',
+  faqT:'FAQ',comT:'Join the community',comL:'Follow for new releases, guides and support. Found a bug? Tell us on Discord.',
+  disc:'PitchForge is an unofficial, fan-made tool. It is not affiliated with or endorsed by ALP Interactive or Atero Games. World League Football is a trademark of its owners. PitchForge contains no game code or game files.',
+  disc2:'Back up your saves before use. The software is provided as is, without warranty.'}
+};
+
+const FEAT = [
+ {free:1,tr:['Toplu arama','Tüm dünyadaki oyuncuları yaşa, mevkiye, puana, değere göre ara ve filtrele; hazır aramalarla genç yetenekleri bul.'],en:['Bulk search','Search and filter every player in the world by age, position, rating and value; find wonderkids with ready-made searches.']},
+ {free:1,tr:['Kulüp parası','Kulübünün kasasını ve transfer bütçesini istediğin rakama getir.'],en:['Club money','Set your club balance and transfer budget to any amount.']},
+ {tr:['Oyuncular','Puan, potansiyel, 24 özellik, gizli özellikler, sakatlık, moral ve kondisyon.'],en:['Players','Rating, potential, 24 attributes, hidden attributes, injuries, morale and fitness.']},
+ {tr:['Sözleşme ve transfer','Maaş, sözleşme süresi, serbest kalma bedeli, takaslar ve bonservisler.'],en:['Contracts and transfers','Wages, contract length, release clauses, swaps and transfer fees.']},
+ {tr:['Maçlar','Yaklaşan maçın skorunu, golcüsünü, asistini ve dakikasını seç; oyunun kendi motoru oynar.'],en:['Matches','Pick the score, scorer, assist and minute of an upcoming match; the game’s own engine plays it.']},
+ {tr:['Ligler','Puan durumunu ve istatistikleri düzenle, gol kralını sen belirle.'],en:['Leagues','Edit league tables and stats, decide the top scorer yourself.']},
+ {tr:['Kulüp kimliği','Formalar, stadyum ve sponsorlar.'],en:['Club identity','Kits, stadium and sponsors.']},
+ {tr:['Toplu araçlar','Toplu düzenleme, CSV ile dışa ve içe aktarma, yeni oyuncu ve altyapı üretme.'],en:['Bulk tools','Mass editing, CSV export and import, create new players and youth intakes.']},
+ {tr:['Menajer','Menajer bilgileri, yönetimle ilişkiler ve oyun ayarları.'],en:['Manager','Manager profile, board relations and game settings.']}
+];
+const FREE = {tr:['Kariyeri aç ve oyuna uygula','Tüm oyunculara ve takımlara göz at','Toplu arama ve filtreler','Kulüp parası ve bütçe','Otomatik yedek ve geri al'],en:['Open your career and apply to the game','Browse every player and team','Bulk search and filters','Club money and budget','Automatic backups and undo']};
+const FREE_NO = {tr:['Oyuncu, maç, lig ve diğer düzenlemeler'],en:['Player, match, league and other edits']};
+const PRO = {tr:['Ücretsiz sürümdeki her şey','Oyuncu özellikleri, potansiyel, gizli özellikler','Sözleşmeler, takas ve transferler','Maç skoru ve golcü seçme','Puan durumu ve istatistikler','Forma, stadyum, sponsor','Toplu düzenleme ve CSV','Yeni özellikler ilk Pro’ya gelir'],en:['Everything in Free','Player attributes, potential, hidden attributes','Contracts, swaps and transfers','Pick match scores and scorers','League tables and stats','Kits, stadium, sponsors','Bulk editing and CSV','New features land in Pro first']};
+const FAQ = {
+ tr:[['Güvenli mi, hesabım banlanır mı?','World League Football tek oyunculu bir kariyer oyunu ve PitchForge sadece senin kayıt dosyanla çalışır; oyunun dosyalarını değiştirmez. Yine de her değişiklikten önce otomatik yedek alır.'],
+  ['Windows "bilinmeyen yayıncı" uyarısı veriyor, neden?','Yeni ve imzası henüz itibar kazanmamış programlarda SmartScreen bu uyarıyı gösterir. "Ek bilgi" > "Yine de çalıştır" ile açabilirsin. Her sürümün SHA-256 değeri ve virüs taraması sonucu sürüm sayfasında.'],
+  ['Oyun güncellenince çalışmaya devam eder mi?','Kayıt formatı değişirse PitchForge yazmayı durdurup sadece okuma moduna geçer, kariyerin bozulmaz. Uyumlu sürüm genelde birkaç gün içinde gelir.'],
+  ['Pro lisansı kaç bilgisayarda çalışır?','3 bilgisayarda. Anahtarı girince bir kez internetten doğrulanır; sonra internetsiz de çalışır.'],
+  ['Resmi bir araç mı?','Hayır. PitchForge hayran yapımıdır, oyunun geliştiricisiyle bağlantısı yoktur ve oyun kodu içermez.']],
+ en:[['Is it safe? Can I get banned?','World League Football is a single-player career game, and PitchForge only works with your own save file; it never modifies the game’s files. It still takes an automatic backup before every change.'],
+  ['Windows shows an "unknown publisher" warning. Why?','SmartScreen warns about new programs whose signature has not built reputation yet. Click "More info" > "Run anyway". Every release lists its SHA-256 hash and virus scan result.'],
+  ['Will it keep working after game updates?','If the save format changes, PitchForge stops writing and switches to read-only, so your career stays safe. A compatible version usually follows within a few days.'],
+  ['How many computers does Pro work on?','Three. Your key is verified online once; after that it also works offline.'],
+  ['Is it an official tool?','No. PitchForge is fan-made, not affiliated with the game’s developer, and contains no game code.']]
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let lang = 'tr';
+try { lang = localStorage.getItem('pf-lang') || (navigator.language.startsWith('tr') ? 'tr' : 'en'); } catch (e) {}
+
+function link(el, url, key) {
+  if (!el) return;
+  if (url) { el.href = url; el.removeAttribute('aria-disabled'); if (key) el.textContent = T[lang][key]; }
+  else { el.removeAttribute('href'); el.setAttribute('aria-disabled', 'true'); if (key) el.textContent = T[lang][key] + ' · ' + T[lang].soon; }
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  for (const el of document.querySelectorAll('[data-k]')) { const v = T[lang][el.dataset.k]; if (v) el.textContent = v; }
+  document.getElementById('lang').textContent = lang === 'tr' ? 'EN' : 'TR';
+  document.getElementById('featList').innerHTML = FEAT.map(f => `<div class="${f.free ? '' : 'pro'}"><h3>${esc(f[lang][0])} <span class="tag ${f.free ? 'free' : ''}">${f.free ? (lang === 'tr' ? 'Ücretsiz' : 'Free') : 'Pro'}</span></h3><p>${esc(f[lang][1])}</p></div>`).join('');
+  document.getElementById('freeList').innerHTML = FREE[lang].map(x => `<li>${esc(x)}</li>`).join('') + FREE_NO[lang].map(x => `<li class="no">${esc(x)}</li>`).join('');
+  document.getElementById('proList').innerHTML = PRO[lang].map(x => `<li>${esc(x)}</li>`).join('');
+  document.getElementById('faqList').innerHTML = FAQ[lang].map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+  document.getElementById('price').textContent = PRICE;
+  link(document.getElementById('dl'), LINKS.download, 'dl');
+  link(document.getElementById('dl2'), LINKS.download, 'dl');
+  link(document.getElementById('buy'), LINKS.buy, 'buy');
+  link(document.getElementById('discord'), LINKS.discord);
+  link(document.getElementById('gh'), LINKS.github);
+}
+
+document.getElementById('lang').addEventListener('click', () => {
+  lang = lang === 'tr' ? 'en' : 'tr';
+  try { localStorage.setItem('pf-lang', lang); } catch (e) {}
+  render();
+});
+render();
+}
+</script>
+</body>
+</html>
